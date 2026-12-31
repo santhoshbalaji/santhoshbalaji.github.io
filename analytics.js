@@ -40,7 +40,8 @@
   const send = (type, details) =>
     fetch("https://stats.nammatn.in/api/send", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      // Plain text on purpose: for "application/json" browsers send an extra permission request before every message.
+      headers: { "Content-Type": "text/plain" },
       body: JSON.stringify({
         type,
         payload: {
