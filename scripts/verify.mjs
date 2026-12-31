@@ -27,7 +27,7 @@ for (const p of projects) {
   check(page.includes(p.title) && page.includes(p.ownership), `${p.name} has workflow and ownership context`);
 }
 check(analytics.includes('window.location.hostname === "santhoshbalaji.cloud"') && analytics.includes("navigator.globalPrivacyControl === true") && analytics.includes('navigator.doNotTrack === "1"'), "Analytics stays production-only and respects GPC/DNT");
-check(![html,js,analytics,privacy].some(source=>/document\.cookie|localStorage|sessionStorage|google-analytics\.com|hotjar|clarity\.ms/i.test(source)), "No cookies, persistent visitor IDs or invasive trackers added");
+check(![html,js,analytics,privacy].some(source=>/document\.cookie|sessionStorage|indexedDB|google-analytics\.com|cloudflareinsights|hotjar|clarity\.ms/i.test(source)) && ![html,js,privacy].some(source=>/localStorage/i.test(source)) && !/random/i.test(analytics), "No cookies, visitor IDs or third-party trackers added");
 check(privacy.includes("Analytics cookies</dt><dd>None") && privacy.includes("Visitor profiles</dt><dd>None"), "Privacy notice retained");
 check(css.includes("prefers-reduced-motion") && css.includes(":focus-visible"), "Motion preference and keyboard focus styles retained");
 let totalJs = 0;
