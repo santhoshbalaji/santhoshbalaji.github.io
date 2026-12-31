@@ -13,7 +13,8 @@ At an HTTPS reverse proxy/CDN, test and apply:
 - `Permissions-Policy: camera=(), microphone=(), geolocation=()` (the portfolio itself uses none)
 - `Content-Security-Policy-Report-Only` first, before enforcing CSP. The application
   needs same-origin scripts/modules, images including data URLs used by the 3D
-  scene, and the existing Cloudflare Web Analytics script/connect origins. Inline
+  scene, and connections to `https://stats.nammatn.in` (visit counter) and
+  `https://enquiries.santhoshbalaji.cloud` (contact form). Inline
   generated CSS and JSON-LD need release-specific hashes or a tested policy. Use
   `frame-ancestors 'none'`, `object-src 'none'`, `base-uri 'self'`, and
   `form-action 'self'` once the policy has been validated in production.

@@ -30,7 +30,8 @@ after changes. Do not hand-edit generated `assets/build/`, `work/`, or inline CS
 The build fingerprints the JS/CSS, keeps Three.js in an automatically loaded lazy
 chunk, and inlines the exact generated homepage stylesheet to avoid a flash of
 inconsistent styles. Privacy/project pages reuse the fingerprinted CSS. All content
-remains static; no framework, cookies or new analytics are required.
+remains static; no framework or cookies are used. `analytics.js` counts visits in our own Umami
+(`stats.nammatn.in`, shown in Chartroom); the Privacy page describes what it sends.
 
 Browser tests use installed Google Chrome locally and Playwright Chromium on CI.
 They include mobile layouts, motion/keyboard controls, failure recovery, a 72-second
