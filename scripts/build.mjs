@@ -1,7 +1,7 @@
 import { build } from "esbuild";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
-import { projects } from "../projects.mjs";
+import { projects, moved } from "../projects.mjs";
 import { pages } from "../pages.mjs";
 import sharp from "sharp";
 
@@ -9,7 +9,7 @@ const root = new URL("../", import.meta.url);
 process.chdir(root.pathname);
 await mkdir("assets/build", { recursive: true });
 await mkdir("work", { recursive: true });
-await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#000"/><ellipse cx="1030" cy="340" rx="300" ry="190" fill="none" stroke="#242c42"/><ellipse cx="1030" cy="340" rx="390" ry="250" fill="none" stroke="#151c2b"/><circle cx="940" cy="175" r="8" fill="#b8d94b"/><circle cx="1090" cy="511" r="7" fill="#8f78ff"/><text x="80" y="110" fill="#aab7cb" font-family="Helvetica,Arial,sans-serif" font-size="24">SANTHOSH BALAJI S</text><text x="76" y="275" fill="#f2f6ff" font-family="Helvetica,Arial,sans-serif" font-size="70" font-weight="600">I design and build</text><text x="76" y="360" fill="#b8c6ff" font-family="Helvetica,Arial,sans-serif" font-size="70" font-weight="600">software, end to end.</text><path d="M80 440H140" stroke="#b8c6ff" stroke-width="2"/><text x="80" y="492" fill="#aab7cb" font-family="Helvetica,Arial,sans-serif" font-size="24">Software Developer and Product Builder · Chennai</text><text x="80" y="554" fill="#8c9ab0" font-family="Helvetica,Arial,sans-serif" font-size="22">santhoshbalaji.cloud</text></svg>`)).png().toFile("assets/social-card.png");
+await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#000"/><ellipse cx="1030" cy="340" rx="300" ry="190" fill="none" stroke="#242c42"/><ellipse cx="1030" cy="340" rx="390" ry="250" fill="none" stroke="#151c2b"/><circle cx="940" cy="175" r="8" fill="#5cd494"/><circle cx="1090" cy="511" r="7" fill="#f0955f"/><text x="80" y="110" fill="#aab7cb" font-family="Helvetica,Arial,sans-serif" font-size="24">SANTHOSH BALAJI S</text><text x="76" y="275" fill="#f2f6ff" font-family="Helvetica,Arial,sans-serif" font-size="70" font-weight="600">I design and build</text><text x="76" y="360" fill="#b8c6ff" font-family="Helvetica,Arial,sans-serif" font-size="70" font-weight="600">software, end to end.</text><path d="M80 440H140" stroke="#b8c6ff" stroke-width="2"/><text x="80" y="492" fill="#aab7cb" font-family="Helvetica,Arial,sans-serif" font-size="24">Software Developer and Product Builder · Chennai</text><text x="80" y="554" fill="#8c9ab0" font-family="Helvetica,Arial,sans-serif" font-size="22">santhoshbalaji.cloud</text></svg>`)).png().toFile("assets/social-card.png");
 const result = await build({
   entryPoints: { site: "script.js" }, outdir: "assets/build", bundle: true,
   splitting: true, format: "esm", minify: true, target: "es2022",
@@ -66,7 +66,7 @@ for (const pg of pages) {
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#f4f6f8">
 <link rel="canonical" href="https://santhoshbalaji.cloud/${pg.id}.html"><link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:url" content="https://santhoshbalaji.cloud/${pg.id}.html"><meta property="og:title" content="${pg.label} — Santhosh Balaji S"><meta property="og:description" content="${escape(pg.description)}"><meta property="og:type" content="website"><meta property="og:image" content="https://santhoshbalaji.cloud/assets/social-card.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="${cssPath}"><script src="analytics.js?v=3" defer></script>${pg.script ? `<script src="${pg.script}?v=1" defer></script>` : ""}</head>
+<link rel="stylesheet" href="${cssPath}"><script src="analytics.js?v=4" defer></script>${pg.script ? `<script src="${pg.script}?v=1" defer></script>` : ""}</head>
 <body class="project-page"><a class="skip-link" href="#main">Skip to content</a>
 ${HEADER("")}
 <main id="main" class="project-story" style="--active-accent:var(--signal-blue)">
@@ -94,20 +94,29 @@ for (const p of projects) {
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#f4f6f8">
 <link rel="canonical" href="https://santhoshbalaji.cloud/work/${p.id}.html"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:url" content="https://santhoshbalaji.cloud/work/${p.id}.html"><meta property="og:title" content="${p.name} — Product notes"><meta property="og:description" content="${escape(p.lead)}"><meta property="og:type" content="article"><meta property="og:image" content="https://santhoshbalaji.cloud/assets/social-card.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../${cssPath}"><script src="../analytics.js?v=3" defer></script></head>
+<link rel="stylesheet" href="../${cssPath}"><script src="../analytics.js?v=4" defer></script></head>
 <body class="project-page"><a class="skip-link" href="#main">Skip to content</a>
 ${HEADER("../")}
 <main id="main" class="project-story" style="--active-accent:var(--${p.id})">
-<div class="project-intro"><img src="../assets/logos/${p.id}.svg" width="64" height="64" alt=""><p class="section-label">${p.name} / ${p.category}</p><h1>${p.title}</h1><p class="project-lead">${p.lead}</p><p class="project-availability">${p.status}</p>${p.url && !p.unavailable ? `<a class="primary-action" href="${p.url}" target="_blank" rel="noreferrer">${p.next} ↗</a>` : p.demo ? `<a class="primary-action" href="mailto:contact@santhoshbalaji.cloud?subject=${encodeURIComponent(p.name + " demo")}">Ask for a demo →</a>` : ""}</div>
+<div class="project-intro"><img src="../assets/logos/${p.id}.svg" width="64" height="64" alt=""><p class="section-label">${p.name} / ${p.category}</p><h1>${p.title}</h1><p class="project-lead">${p.lead}</p><p class="project-availability">${p.status}</p>${p.url ? `<a class="primary-action" href="${p.url}" target="_blank" rel="noreferrer">${p.next} ↗</a>` : ""}</div>
 ${p.image ? `<figure class="project-preview"><a href="../${p.image}" aria-label="Open the ${p.name} image at full size"><img src="../${p.image}" alt="${escape(p.imageAlt)}" width="1600" height="${p.imageH ?? 640}" loading="lazy" decoding="async"></a><figcaption>${p.imageCaption}</figcaption></figure>` : ""}
 ${p.story ? `<section class="project-context" aria-labelledby="story"><div><p class="section-label">The story</p><h2 id="story">Why I built it.</h2></div><p>${p.story}</p></section>\n` : ""}<section class="project-context" aria-labelledby="problem"><div><p class="section-label">The problem</p><h2 id="problem">What it solves.</h2></div><div><p>${p.problem}</p><p><strong>Who it’s for:</strong> ${p.audience}</p></div></section>
 <section aria-labelledby="workflow"><p class="section-label">Workflow</p><h2 id="workflow">How ${p.name} works.</h2><ol class="project-flow">${p.steps.map(([title, text], i) => `<li><b>0${i+1}</b><strong>${title}</strong><span>${text}</span></li>`).join("")}</ol></section>
-<section class="project-context" aria-labelledby="engineering"><div><p class="section-label">Engineering</p><h2 id="engineering">Decisions and limits.</h2></div><div><p>${p.decision}</p><p>${p.boundary}</p></div></section>
+${p.more ? `<section class="project-context" id="${p.more.id}" aria-labelledby="${p.more.id}-title"><div><p class="section-label">${p.more.label}</p><h2 id="${p.more.id}-title">${p.more.title}</h2></div><div>${p.more.body}</div></section>\n` : ""}<section class="project-context" aria-labelledby="engineering"><div><p class="section-label">Engineering</p><h2 id="engineering">Decisions and limits.</h2></div><div><p>${p.decision}</p><p>${p.boundary}</p></div></section>
 <section class="project-context" aria-labelledby="ownership"><div><p class="section-label">My role</p><h2 id="ownership">What I built.</h2></div><div><p>${p.ownership}</p><ul class="project-facts">${p.facts.map(f=>`<li>${f}</li>`).join("")}</ul><p class="stack-list">${p.stack.join(" · ")}</p></div></section>
 <footer class="project-next"><p>Want to discuss a similar challenge?</p><a class="mission-link" href="mailto:contact@santhoshbalaji.cloud">Let’s talk →</a><a href="../index.html#work">Back to all work</a></footer></main>
 ${FOOTER("../", "Independent product work. No organisational endorsement implied.")}</body></html>`;
   await writeFile(`work/${p.id}.html`, page);
 }
+// GitHub Pages has no server-side redirects: a moved page is a small page that forwards at once and has a plain link.
+for (const [from, [title, to]] of Object.entries(moved)) await writeFile(from, `<!doctype html>
+<html lang="en" data-theme="day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title} — Santhosh Balaji S</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../${to}">
+<link rel="canonical" href="https://santhoshbalaji.cloud/${to.split("#")[0].replace("index.html", "")}"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../${cssPath}"></head>
+<body class="project-page">
+${HEADER("../")}
+<main id="main" class="project-story" style="--active-accent:var(--signal-blue)"><div class="project-intro"><h1>${title}.</h1><p class="project-lead"><a href="../${to}">Continue</a></p></div></main>
+${FOOTER("../")}</body></html>`);
 await writeFile("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["", "about.html", "work-with-me.html", "usage.html", "privacy.html", ...projects.map(p=>`work/${p.id}.html`)].map(path=>`  <url><loc>https://santhoshbalaji.cloud/${path}</loc></url>`).join("\n")}\n</urlset>\n`);
 await writeFile("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://santhoshbalaji.cloud/sitemap.xml\n");
 await writeFile("build-manifest.json", JSON.stringify({ entry, css: cssPath, outputs: Object.keys(result.metafile.outputs) }, null, 2) + "\n");
@@ -135,11 +144,11 @@ if (existsSync("usage.json")) {
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#f4f6f8">
 <link rel="canonical" href="https://santhoshbalaji.cloud/usage.html"><link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:url" content="https://santhoshbalaji.cloud/usage.html"><meta property="og:title" content="AI usage — Santhosh Balaji S"><meta property="og:description" content="How I use AI coding agents, with token counts by provider, model and day from my own records."><meta property="og:type" content="website"><meta property="og:image" content="https://santhoshbalaji.cloud/assets/social-card.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="${cssPath}"><script src="analytics.js?v=3" defer></script></head>
+<link rel="stylesheet" href="${cssPath}"><script src="analytics.js?v=4" defer></script></head>
 <body class="project-page"><a class="skip-link" href="#main">Skip to content</a>
 ${HEADER("")}
 <main id="main" class="project-story" style="--active-accent:var(--signal-blue)">
-<div class="project-intro"><p class="section-label">AI usage</p><h1>How I use coding agents, in numbers.</h1><p class="project-lead">From ${date(u.from)} to ${date(u.to)} I ran ${u.threads.toLocaleString("en-GB")} agent threads. They processed ${n(u.total.processed)} tokens and wrote ${n(u.total.output)}. I made the architecture decisions, reviewed the code and decided what shipped. The figures come from T3 Code, the tool I run the agents in.</p></div>
+<div class="project-intro"><p class="section-label">AI usage</p><h1>How I use coding agents, in numbers.</h1><p class="project-lead">From ${date(u.from)} to ${date(u.to)} I ran ${u.threads.toLocaleString("en-GB")} agent threads. They processed ${n(u.total.processed)} tokens and wrote ${n(u.total.output)}. I made the architecture decisions, reviewed the code and decided what shipped. The figures come from T3 Code, the tool I run the agents in${u.machines > 1 ? `, on the ${["", "one", "two", "three", "four"][u.machines] ?? u.machines} machines I use` : ""}.</p></div>
 <section class="project-context" aria-labelledby="u1"><div><p class="section-label">Totals</p><h2 id="u1">What the numbers mean.</h2></div><div><ul class="usage-stats"><li><b>${short(u.total.output)}</b><span>Output: what the agents wrote</span></li><li><b>${short(fresh(u.total))}</b><span>New input: what they read for the first time</span></li><li><b>${short(u.total.processed)}</b><span>Processed in total, mostly cached re-reads</span></li></ul><p>New input is input that was not already cached. Most of the processed total is cached: earlier parts of a conversation that an agent reads again on later turns.</p></div></section>
 <section aria-labelledby="u2"><p class="section-label">By day</p><h2 id="u2">Output tokens per day.</h2><ol class="usage-days">${bars}</ol></section>
 <section aria-labelledby="u3"><p class="section-label">By provider</p><h2 id="u3">Usage by provider.</h2><div class="usage-table" role="region" aria-labelledby="u3" tabindex="0"><table>${head("Provider")}<tbody>${provRows}</tbody></table></div></section>

@@ -3,11 +3,13 @@ const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)
 let motionRunning = !prefersReducedMotion.matches;
 
 const projectData = {
-  jurisfield: { name: "JurisField", className: "Field operations system", orbitClass: "Field operations", orbitCode: "04 / 04", orbitNote: "Trusted evidence from field to office.", logo: "assets/logos/jurisfield.svg" },
-  oriv: { name: "Oriv", className: "Native browser", orbitClass: "Native browser", orbitCode: "03 / 04", orbitNote: "A private browser on the system’s own engine.", logo: "assets/logos/oriv.svg" },
-  nammatn: { name: "NammaTN", className: "Civic technology system", orbitClass: "Civic technology", orbitCode: "02 / 04", orbitNote: "Public reporting with visible follow-through.", logo: "assets/logos/nammatn.svg" },
-  mapsmith: { name: "Mapsmith", className: "Enterprise GIS platform", orbitClass: "Enterprise GIS", orbitCode: "01 / 04", orbitNote: "A programmable core for spatial systems.", logo: "assets/logos/mapsmith.svg" },
+  tarkso: { name: "Tarkso", orbitClass: "Web GIS", orbitCode: "01 / 04", orbitNote: "Maps, analysis, dashboards and field work.", logo: "assets/logos/tarkso.svg" },
+  fimra: { name: "Open FIMRA", orbitClass: "Forest fire map", orbitCode: "02 / 04", orbitNote: "Possible forest fires in India, seen by satellites.", logo: "assets/logos/fimra.svg" },
+  nammatn: { name: "NammaTN", orbitClass: "Civic technology", orbitCode: "03 / 04", orbitNote: "A public record of local issues.", logo: "assets/logos/nammatn.svg" },
+  oriv: { name: "Oriv", orbitClass: "Native browser", orbitCode: "04 / 04", orbitNote: "A private browser for Mac and iPhone.", logo: "assets/logos/oriv.svg" },
 };
+// Links shared before December 2026 use the products' earlier names.
+const earlierNames = { mapsmith: "tarkso", jurisfield: "tarkso" };
 
 const missionTabs = [...document.querySelectorAll(".mission-tab")];
 const missionPanels = [...document.querySelectorAll(".mission-panel")];
@@ -37,8 +39,11 @@ function selectProject(project, { focus = false, updateUrl = true } = {}) {
 }
 
 function selectLinkedProject() {
-  const project = location.hash.slice(1);
-  if (projectData[project]) selectProject(project, { updateUrl: false });
+  const linked = location.hash.slice(1);
+  const project = earlierNames[linked] ?? linked;
+  if (!projectData[project]) return;
+  selectProject(project, { updateUrl: false });
+  if (project !== linked) missionExplorer.scrollIntoView({ block: "start" });
 }
 selectLinkedProject();
 window.addEventListener("hashchange", selectLinkedProject);
@@ -148,7 +153,7 @@ function activateThreeUniverse(reason = "control") {
     controller.abort();
     restoreUniversePreview(undefined, "startup-timeout");
   }, 12000);
-  threeUniversePromise = import("./three-universe.js?v=38").then((module) => module.initialiseUniverse(controller.signal)).catch((error) => {
+  threeUniversePromise = import("./three-universe.js?v=39").then((module) => module.initialiseUniverse(controller.signal)).catch((error) => {
     threeUniversePromise = null;
     if (!controller.signal.aborted) restoreUniversePreview(error, "module-load-failure");
   });
@@ -211,17 +216,17 @@ const orbitPaths = new Map(
   [...document.querySelectorAll("[data-orbit-path]")].map((path) => [path.dataset.orbitPath, path]),
 );
 const orbitConfiguration = {
-  jurisfield: { radiusX: 0.24, radiusY: 0.11, duration: 18000, phase: Math.PI * 0.55, rotation: -4 },
+  fimra: { radiusX: 0.24, radiusY: 0.11, duration: 18000, phase: Math.PI * 0.55, rotation: -4 },
   oriv: { radiusX: 0.32, radiusY: 0.15, duration: 26000, phase: -Math.PI / 2, rotation: 2 },
   nammatn: { radiusX: 0.4, radiusY: 0.19, duration: 38000, phase: Math.PI * 0.05, rotation: -1 },
-  mapsmith: { radiusX: 0.47, radiusY: 0.235, duration: 54000, phase: Math.PI * 1.05, rotation: 4 },
+  tarkso: { radiusX: 0.47, radiusY: 0.235, duration: 54000, phase: Math.PI * 1.05, rotation: 4 },
 };
 const orbitReadoutCode = document.querySelector("#orbit-readout-code");
 const orbitReadoutLogo = document.querySelector("#orbit-readout-logo");
 const orbitReadoutName = document.querySelector("#orbit-readout-name");
 const orbitReadoutClass = document.querySelector("#orbit-readout-class");
 const orbitReadoutNote = document.querySelector("#orbit-readout-note");
-const activeOrbitOrder = ["mapsmith", "nammatn", "oriv", "jurisfield"];
+const activeOrbitOrder = ["tarkso", "fimra", "nammatn", "oriv"];
 const activeOrbitCycleMs = 3200;
 const initialActiveOrbitDelayMs = 6400;
 const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
@@ -289,7 +294,7 @@ window.addEventListener("universe:release", () => {
   activeOrbitInteractionLocked = false;
   scheduleActiveOrbitCycle();
 });
-setActiveOrbit("mapsmith");
+setActiveOrbit("tarkso");
 scheduleActiveOrbitCycle(initialActiveOrbitDelayMs);
 new IntersectionObserver(([entry]) => {
   orbitInView = entry.isIntersecting;

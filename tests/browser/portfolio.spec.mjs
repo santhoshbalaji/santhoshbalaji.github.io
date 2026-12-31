@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-const products = ["mapsmith", "nammatn", "oriv", "jurisfield"];
+const products = ["tarkso", "fimra", "nammatn", "oriv"];
 
 for (const width of [1440, 390]) test(`Oriv live links and project notes at ${width}px`, async ({ page }) => {
   await page.setViewportSize({ width, height: 900 });
@@ -7,9 +7,9 @@ for (const width of [1440, 390]) test(`Oriv live links and project notes at ${wi
   await page.goto("/#oriv");
   const panel = page.locator("#oriv");
   await expect(panel).toBeVisible();
-  const visit = panel.getByRole("link", { name: "Oriv on GitHub" });
+  const visit = panel.getByRole("link", { name: "Get Oriv" });
   await expect(visit).toBeVisible();
-  await expect(visit).toHaveAttribute("href", "https://github.com/santhoshbalaji/Oriv");
+  await expect(visit).toHaveAttribute("href", "https://oriv.dev/");
   await expect(visit).toHaveAttribute("target", "_blank");
   await expect(visit).toHaveAttribute("rel", "noreferrer");
   await expect(panel).not.toContainText("temporarily unavailable");
@@ -17,9 +17,9 @@ for (const width of [1440, 390]) test(`Oriv live links and project notes at ${wi
   await page.screenshot({ path: `test-results/oriv-restored-panel-${width}.png` });
   await panel.getByRole("link", { name: "Read the project notes" }).click();
   await expect(page).toHaveURL(/\/work\/oriv\.html$/);
-  await expect(page.getByText("Open source and in active development", { exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "View Oriv on GitHub" })).toHaveAttribute("href", "https://github.com/santhoshbalaji/Oriv");
-  await expect(page.getByRole("link", { name: "View Oriv on GitHub" })).toBeVisible();
+  await expect(page.getByText("Free download for Mac. The iPhone app is in testing.", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Get Oriv" })).toHaveAttribute("href", "https://oriv.dev/");
+  await expect(page.getByRole("link", { name: "Get Oriv" })).toBeVisible();
   await expect(page.locator("body")).not.toContainText("temporarily unavailable");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `test-results/oriv-restored-notes-${width}.png` });
@@ -97,10 +97,10 @@ for (const width of [320, 390, 768]) test(`mobile controls, menu dismissal and n
 
 test("reduced motion and data saver retain an accessible fallback", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/#mapsmith");
+  await page.goto("/#tarkso");
   await expect(page.locator("#gravity-stage")).toHaveAttribute("data-three-state", "fallback");
-  await expect(page.locator("#mapsmith")).toBeVisible();
-  await expect(page.locator("#mapsmith")).toHaveCSS("opacity", "1");
+  await expect(page.locator("#tarkso")).toBeVisible();
+  await expect(page.locator("#tarkso")).toHaveCSS("opacity", "1");
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.addInitScript(() => Object.defineProperty(navigator, "connection", { value: { saveData: true } }));
   await page.goto("/");
@@ -122,6 +122,20 @@ test("loading preview persists until textures are ready and errors expose a fall
   await page.reload();
   await expect(page.locator("#gravity-stage")).toHaveAttribute("data-three-state", "fallback");
   await expect(page.locator("#universe-activate")).toBeEnabled();
+});
+
+test("addresses from before December 2026 still lead somewhere", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [from, to] of [["/work/mapsmith.html", /\/work\/tarkso\.html$/], ["/work/jurisfield.html", /\/work\/tarkso\.html#field$/], ["/work/atlas.html", /\/index\.html#work$/]]) {
+    await page.goto(from);
+    await expect(page).toHaveURL(to);
+  }
+  for (const hash of ["mapsmith", "jurisfield"]) {
+    await page.goto("about:blank");
+    await page.goto(`/#${hash}`);
+    await expect(page.locator("#tarkso")).toBeVisible();
+    await expect(page.locator("#tarkso")).toBeInViewport();
+  }
 });
 
 test("copy failure is not reported as a successful copy", async ({ page }) => {

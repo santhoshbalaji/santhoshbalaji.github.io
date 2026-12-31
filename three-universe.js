@@ -66,12 +66,12 @@ async function buildUniverse(signal) {
   const maxAnisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 4);
   const productDefinitions = [
     {
-      key: "jurisfield",
-      color: 0xb8e62e,
-      deep: 0x183309,
+      key: "fimra",
+      color: 0xe5743c,
+      deep: 0x0a1a23,
       radius: 1.35,
       size: 0.21,
-      logo: "assets/logos/jurisfield.svg",
+      logo: "assets/logos/fimra.svg",
       logoScale: [0.92, 0.92],
       logoPlateScale: 1.52,
       textureStyle: "terrain",
@@ -100,12 +100,12 @@ async function buildUniverse(signal) {
       textureStyle: "craters",
     },
     {
-      key: "mapsmith",
-      color: 0x34bbb4,
-      deep: 0x073338,
+      key: "tarkso",
+      color: 0x3fc484,
+      deep: 0x07331f,
       radius: 2.62,
       size: 0.19,
-      logo: "assets/logos/mapsmith.svg",
+      logo: "assets/logos/tarkso.svg",
       logoScale: [0.98, 0.98],
       logoPlateScale: 1.58,
       textureStyle: "grid",
@@ -153,7 +153,7 @@ async function buildUniverse(signal) {
   const anchorScales = new Map();
   const resetButton = stage.querySelector("#universe-reset");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let activeProject = stage.dataset.activeOrbit || "jurisfield";
+  let activeProject = stage.dataset.activeOrbit || "fimra";
   let hoveredProject = null;
   let motionEnabled = document.documentElement.dataset.motion !== "paused"
     && !reducedMotion.matches;
@@ -207,7 +207,7 @@ async function buildUniverse(signal) {
   stage.dataset.threeLogoFit = "asset-specific-optical";
   stage.dataset.threeRendering = "adaptive-demand-driven";
   stage.dataset.threeHitTesting = "analytic-sphere";
-  stage.dataset.portfolioBodies = "earth-jurisfield-oriv-nammatn-mapsmith";
+  stage.dataset.portfolioBodies = "earth-fimra-oriv-nammatn-tarkso";
   function resize() {
     syncPixelRatio();
     const width = Math.max(1, stage.clientWidth);
@@ -855,11 +855,7 @@ function createProductWorld(definition, textureLoader, maxAnisotropy, sunDirecti
   const surface = new THREE.Mesh(new THREE.SphereGeometry(definition.size, 40, 24), material);
   group.add(surface);
 
-  const logoTexture = definition.key === "jurisfield"
-      ? createJurisFieldLogoTexture()
-      : definition.key === "mapsmith"
-        ? createMapSmithLogoTexture()
-        : textureLoader.load(definition.logo);
+  const logoTexture = textureLoader.load(definition.logo);
   logoTexture.colorSpace = THREE.SRGBColorSpace;
   logoTexture.anisotropy = maxAnisotropy;
   logoTexture.magFilter = THREE.LinearFilter;
@@ -905,7 +901,7 @@ function createProductWorld(definition, textureLoader, maxAnisotropy, sunDirecti
   hitTarget.userData.project = definition.key;
   group.add(hitTarget);
 
-  const atmosphereStrength = definition.key === "mapsmith" ? 0.18 : definition.key === "oriv" ? 0.11 : 0.14;
+  const atmosphereStrength = definition.key === "tarkso" ? 0.18 : definition.key === "oriv" ? 0.11 : 0.14;
   const atmosphere = createAtmosphere(
     definition.size * 1.045,
     definition.color,
@@ -1102,45 +1098,6 @@ function createOrivLogoTexture() {
   context.lineWidth = 4.5;
   context.lineCap = "round";
   context.stroke(new Path2D("M4 37c14-11 26-12 41-6 15 6 26 10 41-3"));
-  return new THREE.CanvasTexture(canvasTexture);
-}
-
-function createJurisFieldLogoTexture() {
-  const canvasTexture = document.createElement("canvas");
-  canvasTexture.width = 384;
-  canvasTexture.height = 384;
-  const context = canvasTexture.getContext("2d");
-  context.scale(6, 6);
-  context.fillStyle = "#113b2b";
-  context.fill(new Path2D("M16 0h32c8.84 0 16 7.16 16 16v32c0 8.84-7.16 16-16 16H16C7.16 64 0 56.84 0 48V16C0 7.16 7.16 0 16 0Z"));
-  context.strokeStyle = "#d7f24a";
-  context.lineWidth = 3.5;
-  context.lineCap = "round";
-  context.lineJoin = "round";
-  context.stroke(new Path2D("M14 22 19 11 32 9 41 15 52 16 56 27 51 35 55 43 48 51 38 53 29 57 21 50 10 47 9 35 13 28Z"));
-  context.stroke(new Path2D("M20 27v-6h6M44 37v6h-6"));
-  context.beginPath();
-  context.arc(32, 32, 3.25, 0, Math.PI * 2);
-  context.fillStyle = "#d7f24a";
-  context.fill();
-  return new THREE.CanvasTexture(canvasTexture);
-}
-
-function createMapSmithLogoTexture() {
-  const canvasTexture = document.createElement("canvas");
-  canvasTexture.width = 288;
-  canvasTexture.height = 288;
-  const context = canvasTexture.getContext("2d");
-  context.scale(12, 12);
-  [
-    ["M22 19.2727C22 20.779 20.779 22 19.2727 22H14.7273C13.221 22 12 20.779 12 19.2727V12H19.2727C20.779 12 22 13.221 22 14.7273V19.2727Z", "#20a39a"],
-    ["M20 2C21.1046 2 22 2.89543 22 4V7C22 8.10457 21.1046 9 20 9H17C15.8954 9 15 8.10457 15 7V4C15 2.89543 15.8954 2 17 2H20Z", "#4b5fd3"],
-    ["M7 15C8.10457 15 9 15.8954 9 17V20C9 21.1046 8.10457 22 7 22H4C2.89543 22 2 21.1046 2 20V17C2 15.8954 2.89543 15 4 15H7Z", "#4b5fd3"],
-    ["M12 12H4.72727C3.22104 12 2 10.779 2 9.27273V4.72727C2 3.22104 3.22104 2 4.72727 2H9.27273C10.779 2 12 3.22104 12 4.72727V12Z", "#10231f"],
-  ].forEach(([path, fill]) => {
-    context.fillStyle = fill;
-    context.fill(new Path2D(path));
-  });
   return new THREE.CanvasTexture(canvasTexture);
 }
 

@@ -10,7 +10,8 @@
     "test:browser": "playwright test",
     "test:links": "node scripts/check-links.mjs",
     "preview:assets": "node scripts/capture-preview.mjs",
-    "usage": "node scripts/usage.mjs"
+    "usage": "node scripts/usage.mjs",
+    "features": "node scripts/features.mjs"
   },
   "dependencies": {
     "three": "0.185.1"
