@@ -58,8 +58,8 @@ test("passes on our own link labels and nothing else after the question mark", (
 
 test("counts clicks to our projects and profiles, never the email link or other links", () => {
   const { sent, click } = visit();
-  click("https://jurisfield.com/");
-  assert.equal(sent[1].payload.name, "Open Jurisfield");
+  click("https://tarkso.com/");
+  assert.equal(sent[1].payload.name, "Open Tarkso");
   assert.equal(sent[1].payload.referrer, undefined);
   for (const href of ["mailto:contact@santhoshbalaji.cloud", "https://santhoshbalaji.cloud/work-with-me.html", null]) click(href);
   assert.equal(sent.length, 2);

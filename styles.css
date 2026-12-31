@@ -174,7 +174,7 @@ img { display: block; max-width: 100%; }
 .copy-email:hover { color: var(--starlight); border-color: var(--solar); }
 
 .gravity-stage {
-  --active-orbit-accent: var(--jurisfield);
+  --active-orbit-accent: var(--fimra);
   --stage-shift-x: -50%;
   --tilt-x: 0deg;
   --tilt-y: 0deg;
@@ -194,7 +194,7 @@ img { display: block; max-width: 100%; }
 }
 .gravity-stage[data-active-orbit="oriv"] { --active-orbit-accent: var(--oriv); }
 .gravity-stage[data-active-orbit="nammatn"] { --active-orbit-accent: var(--nammatn); }
-.gravity-stage[data-active-orbit="mapsmith"] { --active-orbit-accent: var(--mapsmith); }
+.gravity-stage[data-active-orbit="tarkso"] { --active-orbit-accent: var(--tarkso); }
 .gravity-stage::before { position: absolute; inset: 7% 0 11%; z-index: -2; content: ""; border: 1px solid var(--orbit-line); border-radius: 50%; mask-image: linear-gradient(34deg, transparent 9%, black 40%, transparent 88%); transform: rotate(-3deg); }
 .gravity-stage::after { position: absolute; inset: 13% 4% 15%; z-index: -3; content: ""; border-radius: 50%; background: radial-gradient(ellipse, color-mix(in srgb, var(--active-orbit-accent) 13%, transparent), var(--oriv-soft) 29%, transparent 70%); filter: blur(4.6rem); }
 
@@ -254,10 +254,10 @@ img { display: block; max-width: 100%; }
 .hero .orbit-readout { top: 13%; left: 49%; width: min(12rem,20vw); }
 .hero .product-model-note { top: 13%; right: 4%; }
 .hero .stage-controls { right: 4%; bottom: 6%; }
-.has-product-orrery .object-jurisfield .object-logo { width: 46%; height: 46%; }
+.has-product-orrery .object-fimra .object-logo { width: 46%; height: 46%; }
 .has-product-orrery .object-oriv .object-logo { width: 60%; height: 48%; }
 .has-product-orrery .object-nammatn .object-logo { width: 48%; height: 48%; }
-.has-product-orrery .object-mapsmith .object-logo { width: 45%; height: 45%; }
+.has-product-orrery .object-tarkso .object-logo { width: 45%; height: 45%; }
 
 .solar-orbits { position: absolute; inset: 0; z-index: 1; overflow: visible; pointer-events: none; transform: translateZ(0); transform-style: preserve-3d; transition: opacity 320ms ease, filter 320ms ease; }
 .ecliptic-disk { position: absolute; top: 50%; left: 50%; width: 96%; height: 35%; border-radius: 50%; background: radial-gradient(ellipse, color-mix(in srgb, var(--signal-blue) 9%, transparent), color-mix(in srgb, var(--ultraviolet) 4%, transparent) 48%, transparent 72%); box-shadow: inset 0 0 2.8rem color-mix(in srgb, var(--active-orbit-accent) 5%, transparent); filter: blur(0.7rem); transform: translate(-50%, -50%) rotate(2deg); }
@@ -278,11 +278,11 @@ img { display: block; max-width: 100%; }
 }
 .solar-orbit::before { position: absolute; top: 50%; left: -0.14rem; width: 0.26rem; height: 0.26rem; content: ""; border-radius: 50%; background: var(--orbit-accent); box-shadow: 0 0 0.72rem var(--orbit-accent); opacity: 0.26; transform: translateY(-50%); }
 .solar-orbit::after { position: absolute; right: 6%; bottom: 10%; width: 0.14rem; height: 0.14rem; content: ""; border-radius: 50%; background: var(--orbit-accent); box-shadow: 0 0 0.5rem var(--orbit-accent); opacity: 0.24; }
-.orbit-jurisfield { --orbit-accent: var(--jurisfield); }
+.orbit-fimra { --orbit-accent: var(--fimra); }
 .orbit-oriv { --orbit-accent: var(--oriv); border-style: dashed; }
 .orbit-nammatn { --orbit-accent: var(--nammatn); }
-.orbit-mapsmith { --orbit-accent: var(--mapsmith); border-style: dotted; }
-.gravity-stage[data-active-orbit="jurisfield"] .orbit-jurisfield, .gravity-stage[data-active-orbit="oriv"] .orbit-oriv, .gravity-stage[data-active-orbit="nammatn"] .orbit-nammatn, .gravity-stage[data-active-orbit="mapsmith"] .orbit-mapsmith { border-color: color-mix(in srgb, var(--orbit-accent) 68%, var(--orbit-line-strong)); box-shadow: 0 0 1.3rem color-mix(in srgb, var(--orbit-accent) 18%, transparent), inset 0 0 1.8rem color-mix(in srgb, var(--orbit-accent) 8%, transparent); opacity: 0.96; }
+.orbit-tarkso { --orbit-accent: var(--tarkso); border-style: dotted; }
+.gravity-stage[data-active-orbit="fimra"] .orbit-fimra, .gravity-stage[data-active-orbit="oriv"] .orbit-oriv, .gravity-stage[data-active-orbit="nammatn"] .orbit-nammatn, .gravity-stage[data-active-orbit="tarkso"] .orbit-tarkso { border-color: color-mix(in srgb, var(--orbit-accent) 68%, var(--orbit-line-strong)); box-shadow: 0 0 1.3rem color-mix(in srgb, var(--orbit-accent) 18%, transparent), inset 0 0 1.8rem color-mix(in srgb, var(--orbit-accent) 8%, transparent); opacity: 0.96; }
 .asteroid-belt { position: absolute; top: 50%; left: 50%; width: 80%; height: 42%; border: 3px dotted color-mix(in srgb, var(--moonlight) 24%, transparent); border-radius: 50%; opacity: 0.19; filter: drop-shadow(0 0 0.3rem color-mix(in srgb, var(--moonlight) 16%, transparent)); mask-image: linear-gradient(108deg, transparent 5%, black 30%, transparent 78%); transform: translate(-50%, -50%) rotate(-2deg); }
 .solar-glow { position: absolute; top: 50%; left: 50%; width: 36%; height: 36%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--solar) 15%, transparent), var(--oriv-soft) 31%, transparent 70%); filter: blur(1.8rem); transform: translate(-50%, -50%); }
 
@@ -341,14 +341,14 @@ img { display: block; max-width: 100%; }
 .system-object:hover, .system-object:focus-visible { z-index: 20 !important; filter: brightness(1.15) saturate(1.08) drop-shadow(0 0.9rem 1.2rem color-mix(in srgb, var(--object-accent) 20%, transparent)); }
 .system-object:hover::before, .system-object:focus-visible::before { opacity: 1; transform: scale(1.09); }
 .system-object:focus-visible { outline-offset: 0.55rem; }
-.gravity-stage[data-active-orbit="jurisfield"] .object-jurisfield::before, .gravity-stage[data-active-orbit="oriv"] .object-oriv::before, .gravity-stage[data-active-orbit="nammatn"] .object-nammatn::before, .gravity-stage[data-active-orbit="mapsmith"] .object-mapsmith::before { opacity: 1; transform: scale(1.12); }
+.gravity-stage[data-active-orbit="fimra"] .object-fimra::before, .gravity-stage[data-active-orbit="oriv"] .object-oriv::before, .gravity-stage[data-active-orbit="nammatn"] .object-nammatn::before, .gravity-stage[data-active-orbit="tarkso"] .object-tarkso::before { opacity: 1; transform: scale(1.12); }
 .object-logo { position: relative; z-index: 2; display: grid; width: 100%; height: 100%; overflow: hidden; place-items: center; border: 1px solid color-mix(in srgb, var(--object-accent) 52%, var(--orbit-line-strong)); border-radius: 50%; background: radial-gradient(circle at 32% 25%, color-mix(in srgb, var(--object-accent) 72%, var(--starlight)), var(--object-accent) 20%, var(--space-panel-soft) 62%, var(--space-void) 88%); box-shadow: inset -1.1rem -0.8rem 1.4rem color-mix(in srgb, var(--space-void) 72%, transparent), 0 0.8rem 1.9rem color-mix(in srgb, var(--space-void) 60%, transparent); transition: transform var(--duration-fast) var(--ease-orbit); }
 .object-logo::before { position: absolute; inset: -18%; content: ""; opacity: 0.5; transform: rotate(-12deg); }
 .object-logo::after { position: absolute; inset: 0; content: ""; border-radius: 50%; box-shadow: inset -0.55rem -0.4rem 0.9rem color-mix(in srgb, var(--space-void) 55%, transparent), inset 0.25rem 0.2rem 0.5rem color-mix(in srgb, var(--starlight) 10%, transparent); }
 .system-object:hover .object-logo, .system-object:focus-visible .object-logo { transform: scale(1.08); }
 .object-logo img { position: relative; z-index: 3; width: 57%; height: 57%; object-fit: contain; filter: drop-shadow(0 0 0.45rem color-mix(in srgb, var(--space-void) 70%, transparent)); }
-.object-jurisfield { --object-accent: var(--jurisfield); --planet-size: 3.25rem; }
-.object-jurisfield .object-logo::before { background-image: radial-gradient(ellipse at 25% 32%, color-mix(in srgb, var(--starlight) 28%, transparent) 0 5%, transparent 6%), radial-gradient(ellipse at 67% 58%, color-mix(in srgb, var(--space-void) 60%, transparent) 0 12%, transparent 13%), radial-gradient(ellipse at 46% 82%, color-mix(in srgb, var(--jurisfield) 75%, transparent) 0 9%, transparent 10%); }
+.object-fimra { --object-accent: var(--fimra); --planet-size: 3.25rem; }
+.object-fimra .object-logo::before { background-image: radial-gradient(ellipse at 25% 32%, color-mix(in srgb, var(--starlight) 28%, transparent) 0 5%, transparent 6%), radial-gradient(ellipse at 67% 58%, color-mix(in srgb, var(--space-void) 60%, transparent) 0 12%, transparent 13%), radial-gradient(ellipse at 46% 82%, color-mix(in srgb, var(--fimra) 75%, transparent) 0 9%, transparent 10%); }
 .object-oriv { --object-accent: var(--oriv); --planet-size: 4.05rem; }
 .object-oriv .object-logo { background: radial-gradient(circle at 31% 24%, color-mix(in srgb, var(--oriv) 68%, var(--starlight)), var(--oriv) 23%, var(--space-panel-soft) 69%, var(--space-void) 90%); }
 .object-oriv .object-logo::before { inset: -10%; background: repeating-linear-gradient(7deg, color-mix(in srgb, var(--starlight) 12%, transparent) 0 0.22rem, transparent 0.24rem 0.48rem); opacity: 0.62; }
@@ -356,9 +356,9 @@ img { display: block; max-width: 100%; }
 .object-nammatn { --object-accent: var(--nammatn); --planet-size: 3.5rem; }
 .object-nammatn .object-logo { background: radial-gradient(circle at 32% 25%, color-mix(in srgb, var(--nammatn) 72%, var(--starlight)), var(--nammatn) 20%, var(--space-panel-soft) 63%, var(--space-void) 88%); }
 .object-nammatn .object-logo::before { background-image: radial-gradient(circle at 25% 30%, color-mix(in srgb, var(--space-void) 48%, transparent) 0 7%, transparent 8%), radial-gradient(circle at 72% 62%, color-mix(in srgb, var(--space-void) 56%, transparent) 0 11%, transparent 12%), radial-gradient(circle at 44% 84%, color-mix(in srgb, var(--starlight) 18%, transparent) 0 5%, transparent 6%); }
-.object-mapsmith { --object-accent: var(--mapsmith); --planet-size: 3rem; }
-.object-mapsmith .object-logo { background: radial-gradient(circle at 31% 24%, color-mix(in srgb, var(--mapsmith) 66%, var(--starlight)), var(--mapsmith) 19%, var(--space-panel-soft) 65%, var(--space-void) 88%); }
-.object-mapsmith .object-logo::before { inset: 0; border-radius: 50%; background-image: linear-gradient(color-mix(in srgb, var(--starlight) 13%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--starlight) 13%, transparent) 1px, transparent 1px); background-size: 0.62rem 0.62rem; opacity: 0.5; transform: rotate(12deg) scale(1.2); }
+.object-tarkso { --object-accent: var(--tarkso); --planet-size: 3rem; }
+.object-tarkso .object-logo { background: radial-gradient(circle at 31% 24%, color-mix(in srgb, var(--tarkso) 66%, var(--starlight)), var(--tarkso) 19%, var(--space-panel-soft) 65%, var(--space-void) 88%); }
+.object-tarkso .object-logo::before { inset: 0; border-radius: 50%; background-image: linear-gradient(color-mix(in srgb, var(--starlight) 13%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--starlight) 13%, transparent) 1px, transparent 1px); background-size: 0.62rem 0.62rem; opacity: 0.5; transform: rotate(12deg) scale(1.2); }
 .stage-controls { position: absolute; right: 3%; bottom: 5%; z-index: 19; display: flex; align-items: center; padding: .24rem; gap: 0; border: 1px solid var(--orbit-line); border-radius: 999px; background: color-mix(in srgb,var(--space-deep) 78%,transparent); box-shadow: 0 .8rem 2rem color-mix(in srgb,var(--space-void) 48%,transparent); backdrop-filter: blur(12px); transform: translateZ(1rem); }
 .gravity-stage:has(.universe-render:focus-visible) .stage-controls { border-color: color-mix(in srgb,var(--signal-blue-bright) 54%,var(--orbit-line)); box-shadow: 0 0 1.2rem color-mix(in srgb,var(--signal-blue) 14%,transparent),0 .8rem 2rem color-mix(in srgb,var(--space-void) 48%,transparent); }
 .stage-control, .stage-reset { display: inline-flex; align-items: center; min-height: 1.65rem; padding: 0 .58rem; gap: .34rem; color: var(--dust); border: 0; background: transparent; font: 570 0.39rem var(--font-orbit); letter-spacing: .045em; text-transform: uppercase; white-space: nowrap; }
@@ -382,8 +382,8 @@ img { display: block; max-width: 100%; }
 .contact-content h2 { margin: 0; font-family: var(--font-display); font-size: clamp(3.4rem,6vw,7rem); font-weight: 560; line-height: .9; letter-spacing: -.075em; }
 
 .mission-explorer {
-  --active-accent: var(--jurisfield);
-  --active-soft: var(--jurisfield-soft);
+  --active-accent: var(--fimra);
+  --active-soft: var(--fimra-soft);
   position: relative;
   z-index: 2;
   display: grid;
@@ -399,15 +399,15 @@ img { display: block; max-width: 100%; }
 }
 .mission-explorer[data-active-project="oriv"] { --active-accent: var(--oriv); --active-soft: var(--oriv-soft); }
 .mission-explorer[data-active-project="nammatn"] { --active-accent: var(--nammatn); --active-soft: var(--nammatn-soft); }
-.mission-explorer[data-active-project="mapsmith"] { --active-accent: var(--mapsmith); --active-soft: var(--mapsmith-soft); }
+.mission-explorer[data-active-project="tarkso"] { --active-accent: var(--tarkso); --active-soft: var(--tarkso-soft); }
 
 .mission-selector { display: grid; grid-template-rows: repeat(4, 1fr); border-right: 1px solid var(--orbit-line); }
 .mission-tab { --tab-accent: var(--signal-blue); position: relative; display: grid; grid-template-columns: 1.65rem 2rem minmax(0,1fr); align-items: center; min-height: 6.75rem; padding: .9rem 2.4rem .9rem 1.2rem; gap: .7rem; color: var(--dust); border: 0; border-bottom: 1px solid var(--orbit-line); background: transparent; text-align: left; transition: color var(--duration-fast) ease, background var(--duration-fast) ease; }
 .mission-tab:last-child { border-bottom: 0; }
-.mission-tab[data-project="jurisfield"] { --tab-accent: var(--jurisfield); }
+.mission-tab[data-project="fimra"] { --tab-accent: var(--fimra); }
 .mission-tab[data-project="oriv"] { --tab-accent: var(--oriv); }
 .mission-tab[data-project="nammatn"] { --tab-accent: var(--nammatn); }
-.mission-tab[data-project="mapsmith"] { --tab-accent: var(--mapsmith); }
+.mission-tab[data-project="tarkso"] { --tab-accent: var(--tarkso); }
 .mission-tab::before { position: absolute; top: .75rem; bottom: .75rem; left: 0; width: 2px; content: ""; background: var(--tab-accent); box-shadow: 0 0 .8rem var(--tab-accent); opacity: 0; transform: scaleY(.35); transition: opacity var(--duration-fast) ease, transform var(--duration-fast) ease; }
 .mission-tab::after { position: absolute; right: 1.2rem; content: "↗"; color: var(--dust); font-size: .7rem; opacity: 0; transform: translate(-.35rem,.35rem); transition: color var(--duration-fast) ease, opacity var(--duration-fast) ease, transform var(--duration-fast) ease; }
 .mission-tab:hover { color: var(--starlight); background: color-mix(in srgb,var(--starlight) 2.4%,transparent); }
@@ -434,7 +434,7 @@ img { display: block; max-width: 100%; }
 .emblem-core { position: absolute; top: 50%; left: 50%; display: grid; width: 3.5rem; height: 3.5rem; overflow: hidden; place-items: center; border: 1px solid color-mix(in srgb,var(--active-accent) 52%,var(--orbit-line-strong)); border-radius: 1rem; background: color-mix(in srgb,var(--space-panel-soft) 82%,transparent); box-shadow: 0 0 1.7rem var(--active-soft); transform: translate(-50%,-50%) rotate(6deg); transition: border-color var(--duration-flight) ease,box-shadow var(--duration-flight) ease; }
 .emblem-core::before { position: absolute; inset: -.9rem; content: ""; background: radial-gradient(circle,var(--active-soft),transparent 70%); }
 .emblem-logo { position: absolute; z-index: 2; width: 62%; height: 62%; object-fit: contain; opacity: 0; transform: scale(.72) rotate(-6deg); transition: opacity 320ms ease,transform var(--duration-flight) var(--ease-orbit); }
-.mission-explorer[data-active-project="jurisfield"] .emblem-logo.logo-jurisfield, .mission-explorer[data-active-project="oriv"] .emblem-logo.logo-oriv, .mission-explorer[data-active-project="nammatn"] .emblem-logo.logo-nammatn, .mission-explorer[data-active-project="mapsmith"] .emblem-logo.logo-mapsmith { opacity: 1; transform: scale(1) rotate(-6deg); }
+.mission-explorer[data-active-project="fimra"] .emblem-logo.logo-fimra, .mission-explorer[data-active-project="oriv"] .emblem-logo.logo-oriv, .mission-explorer[data-active-project="nammatn"] .emblem-logo.logo-nammatn, .mission-explorer[data-active-project="tarkso"] .emblem-logo.logo-tarkso { opacity: 1; transform: scale(1) rotate(-6deg); }
 
 .mission-panel { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0,1.12fr) minmax(14rem,.88fr); grid-template-rows: auto minmax(0,1fr) auto; min-height: 27rem; padding: clamp(1.8rem,2.8vw,2.6rem) clamp(2rem,3.4vw,3.4rem); gap: 0 clamp(2rem,4vw,4.6rem); animation: readout-enter 520ms var(--ease-orbit); }
 .mission-panel[hidden] { display: none; }
@@ -674,10 +674,10 @@ img { display: block; max-width: 100%; }
   .orbit-readout > p:not(.orbit-readout-status), .orbit-readout-hint { display: none; }
   .hero .product-model-note { top: 1%; max-width: 8.5rem; }
   .product-model-note small { display: none; }
-  .object-jurisfield { --planet-size: 3rem; }
+  .object-fimra { --planet-size: 3rem; }
   .object-oriv { --planet-size: 3.35rem; }
   .object-nammatn { --planet-size: 3.1rem; }
-  .object-mapsmith { --planet-size: 2.8rem; }
+  .object-tarkso { --planet-size: 2.8rem; }
   .hero .stage-controls { right: 50%; bottom: 2%; max-width: calc(100% - 1rem); transform: translateX(50%) translateZ(1rem); }
   .universe-activate { bottom: 2%; min-height: 2.65rem; padding: .32rem .55rem .32rem .38rem; gap: .46rem; }
   .universe-activate-mark { width: 1.75rem; height: 1.75rem; }

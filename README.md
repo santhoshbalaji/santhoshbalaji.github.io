@@ -41,9 +41,9 @@ enforce gzip budgets of 16 KB initial JS, 220 KB total JS and 20 KB CSS.
 
 `npm run preview:assets` captures loading previews directly from the live 3D canvas
 (run the local server first). Capture again after changing the camera/composition.
-The NammaTN, JurisField and Mapsmith site images are dated screenshots of their public sites.
-Atlas has no image. Mapsmith shows
-an implementation workflow only; no page uses a fabricated UI screenshot.
+The product overviews (`assets/projects/*-features.webp`) are drawn by `npm run features` from the dated
+screenshots in `features/`. They show only real screens: the public sites and their own worked examples.
+Pages that moved are listed in `moved` (`projects.mjs`); the old addresses forward to the new ones.
 
 Themes: the home page uses the night theme (`data-theme="orbital"`); project notes and the
 privacy page use the day theme (`data-theme="day"` in `theme.css`), which matches the body of

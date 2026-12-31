@@ -29,14 +29,12 @@
   --ultraviolet: #7569f7;
 
   /* Product spectrum */
-  --jurisfield: #b8d94b;
-  --jurisfield-soft: rgba(184, 217, 75, 0.13);
-  --atlas: #8f78ff;
-  --atlas-soft: rgba(143, 120, 255, 0.14);
+  --fimra: #f0955f;
+  --fimra-soft: rgba(240, 149, 95, 0.13);
   --nammatn: #ed786a;
   --nammatn-soft: rgba(237, 120, 106, 0.13);
-  --mapsmith: #63cbbb;
-  --mapsmith-soft: rgba(99, 203, 187, 0.13);
+  --tarkso: #5cd494;
+  --tarkso-soft: rgba(92, 212, 148, 0.13);
   --oriv: #e39ab0;
   --oriv-soft: rgba(227, 154, 176, 0.13);
 
@@ -99,10 +97,9 @@
   --aurora: #0f8a5f;
   --danger-star: #c2412d;
   --ultraviolet: #3b3fd8;
-  --jurisfield: #4a6800;
-  --atlas: #5540d6;
+  --fimra: #a8431a;
   --nammatn: #b93a28;
-  --mapsmith: #0b7a6e;
+  --tarkso: #0e6b46;
   --oriv: #652a3a;
   --shadow-orbit: 0 2rem 5rem rgba(12, 18, 32, 0.12);
   --shadow-satellite: 0 0.8rem 2rem rgba(12, 18, 32, 0.1);

@@ -72,9 +72,10 @@
   // so counting it would show whose visit it was.
   const ACTIONS = {
     "https://nammatn.in/": "Open NammaTN",
-    "https://mapsmith.santhoshbalaji.cloud/": "Open Mapsmith",
-    "https://jurisfield.com/": "Open Jurisfield",
-    "https://github.com/santhoshbalaji/Oriv": "Open Oriv",
+    "https://tarkso.com/": "Open Tarkso",
+    "https://tarkso.com/field": "Open Tarkso Field",
+    "https://fimra.cloud/": "Visit Open FIMRA",
+    "https://oriv.dev/": "Open Oriv",
     "https://www.youtube.com/@santhoshbala_s": "Open YouTube",
     "https://x.com/SanthoshBala_S": "Open X",
     "https://linkedin.com/in/santhoshbalajis": "Open LinkedIn",

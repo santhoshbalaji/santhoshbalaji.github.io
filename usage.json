@@ -1,271 +1,412 @@
 {
- "generatedAt": "2026-11-20",
- "from": "2026-11-01",
- "to": "2026-11-20",
- "threads": 486,
+ "generatedAt": "2026-12-31",
+ "from": "2026-12-01",
+ "to": "2026-12-31",
+ "machines": 3,
+ "threads": 1987,
  "total": {
-  "processed": 11026694781,
-  "cached": 10846609249,
-  "uncached": 23450492,
-  "cacheWrites": 116414078,
-  "output": 40220962,
-  "sessions": 283
+  "processed": 51476355835,
+  "cached": 50307388208,
+  "uncached": 290595386,
+  "cacheWrites": 688051757,
+  "output": 190320484,
+  "sessions": 2202
  },
  "providers": {
   "Claude Code (Anthropic)": {
-   "processed": 9792596888,
-   "cached": 9642083809,
-   "uncached": 79963,
-   "cacheWrites": 116414078,
-   "output": 34019038,
-   "sessions": 165
+   "processed": 28283757799,
+   "cached": 27460484494,
+   "uncached": 310637,
+   "cacheWrites": 688051757,
+   "output": 134910911,
+   "sessions": 1165
   },
   "Codex (OpenAI)": {
-   "processed": 1234097893,
-   "cached": 1204525440,
-   "uncached": 23370529,
+   "processed": 23192598036,
+   "cached": 22846903714,
+   "uncached": 290284749,
    "cacheWrites": 0,
-   "output": 6201924,
-   "sessions": 118
+   "output": 55409573,
+   "sessions": 1037
   }
  },
  "models": {
   "claude-opus-5-5": {
-   "processed": 9101983020,
-   "cached": 8970184803,
-   "uncached": 71984,
-   "cacheWrites": 100895361,
-   "output": 30830872,
-   "sessions": 147
+   "processed": 12244839691,
+   "cached": 12002111830,
+   "uncached": 141655,
+   "cacheWrites": 200334573,
+   "output": 42251633,
+   "sessions": 581
   },
   "claude-haiku-5-5": {
-   "processed": 17853897,
-   "cached": 15982136,
-   "uncached": 370,
-   "cacheWrites": 1558695,
-   "output": 312696,
-   "sessions": 16
+   "processed": 31450064,
+   "cached": 14912689,
+   "uncached": 1532,
+   "cacheWrites": 14631113,
+   "output": 1904730,
+   "sessions": 48
   },
   "claude-sonnet-5-5": {
-   "processed": 203434772,
-   "cached": 197932607,
-   "uncached": 3046,
-   "cacheWrites": 4352174,
-   "output": 1146945,
-   "sessions": 18
+   "processed": 334345991,
+   "cached": 324809778,
+   "uncached": 3344,
+   "cacheWrites": 7390747,
+   "output": 2142122,
+   "sessions": 26
+  },
+  "claude-opus-5-6": {
+   "processed": 13971351763,
+   "cached": 13482256148,
+   "uncached": 144308,
+   "cacheWrites": 413904804,
+   "output": 75046503,
+   "sessions": 328
+  },
+  "claude-sonnet-5-6": {
+   "processed": 3951533,
+   "cached": 3350438,
+   "uncached": 164,
+   "cacheWrites": 551826,
+   "output": 49105,
+   "sessions": 9
   },
   "claude-fable-5-2": {
-   "processed": 468377851,
-   "cached": 457127336,
-   "uncached": 4034,
-   "cacheWrites": 9535258,
-   "output": 1711223,
-   "sessions": 5
+   "processed": 1697818757,
+   "cached": 1633043611,
+   "uncached": 19634,
+   "cacheWrites": 51238694,
+   "output": 13516818,
+   "sessions": 221
   },
   "gpt-6-astra": {
-   "processed": 256688773,
-   "cached": 245952768,
-   "uncached": 9159466,
+   "processed": 16066179,
+   "cached": 15473920,
+   "uncached": 540312,
    "cacheWrites": 0,
-   "output": 1576539,
-   "sessions": 46
+   "output": 51947,
+   "sessions": 3
   },
-  "gpt-6.1-sol": {
-   "processed": 927055916,
-   "cached": 909170304,
-   "uncached": 13370999,
+  "codex-auto-review": {
+   "processed": 111451,
+   "cached": 69248,
+   "uncached": 41660,
    "cacheWrites": 0,
-   "output": 4514613,
-   "sessions": 68
-  },
-  "claude-fable-5-1": {
-   "processed": 947348,
-   "cached": 856927,
-   "uncached": 529,
-   "cacheWrites": 72590,
-   "output": 17302,
-   "sessions": 1
+   "output": 543,
+   "sessions": 2
   },
   "gpt-6.2-sol": {
-   "processed": 50353204,
-   "cached": 49402368,
-   "uncached": 840064,
+   "processed": 15156574354,
+   "cached": 14975172157,
+   "uncached": 146331261,
    "cacheWrites": 0,
-   "output": 110772,
-   "sessions": 4
+   "output": 35070936,
+   "sessions": 522
+  },
+  "gpt-6.2-astra": {
+   "processed": 1316256,
+   "cached": 1117696,
+   "uncached": 180583,
+   "cacheWrites": 0,
+   "output": 17977,
+   "sessions": 1
+  },
+  "gpt-6.3-astra": {
+   "processed": 8018423135,
+   "cached": 7854981955,
+   "uncached": 143173213,
+   "cacheWrites": 0,
+   "output": 20267967,
+   "sessions": 507
+  },
+  "gpt-6-luna": {
+   "processed": 106661,
+   "cached": 88738,
+   "uncached": 17720,
+   "cacheWrites": 0,
+   "output": 203,
+   "sessions": 2
   }
  },
  "days": [
   {
-   "day": "2026-11-02",
-   "processed": 287261973,
-   "cached": 285155211,
-   "uncached": 1558,
-   "cacheWrites": 1560421,
-   "output": 544783,
-   "sessions": 4
+   "day": "2026-12-01",
+   "processed": 488889320,
+   "cached": 477845977,
+   "uncached": 4479406,
+   "cacheWrites": 4660672,
+   "output": 1903265,
+   "sessions": 40
   },
   {
-   "day": "2026-11-03",
-   "processed": 221238574,
-   "cached": 218708269,
-   "uncached": 1654,
-   "cacheWrites": 1850173,
-   "output": 678478,
-   "sessions": 3
+   "day": "2026-12-02",
+   "processed": 586833286,
+   "cached": 574694271,
+   "uncached": 2569175,
+   "cacheWrites": 7158338,
+   "output": 2411502,
+   "sessions": 38
   },
   {
-   "day": "2026-11-04",
-   "processed": 1598844492,
-   "cached": 1580809462,
-   "uncached": 1624514,
-   "cacheWrites": 12220653,
-   "output": 4189863,
-   "sessions": 19
+   "day": "2026-12-03",
+   "processed": 1201892346,
+   "cached": 1174802920,
+   "uncached": 3831894,
+   "cacheWrites": 18984236,
+   "output": 4273296,
+   "sessions": 58
   },
   {
-   "day": "2026-11-05",
-   "processed": 1151895665,
-   "cached": 1123973082,
-   "uncached": 3129464,
-   "cacheWrites": 18239892,
-   "output": 6553227,
-   "sessions": 28
+   "day": "2026-12-04",
+   "processed": 1877764665,
+   "cached": 1840113911,
+   "uncached": 5137316,
+   "cacheWrites": 25552131,
+   "output": 6961307,
+   "sessions": 83
   },
   {
-   "day": "2026-11-06",
-   "processed": 719139616,
-   "cached": 707774993,
-   "uncached": 4260532,
-   "cacheWrites": 4329397,
-   "output": 2774694,
-   "sessions": 29
+   "day": "2026-12-05",
+   "processed": 1304844379,
+   "cached": 1284813413,
+   "uncached": 2446738,
+   "cacheWrites": 13132883,
+   "output": 4451345,
+   "sessions": 53
   },
   {
-   "day": "2026-11-07",
-   "processed": 201684615,
-   "cached": 198295400,
-   "uncached": 722212,
-   "cacheWrites": 1596034,
-   "output": 1070969,
-   "sessions": 5
+   "day": "2026-12-06",
+   "processed": 2278699005,
+   "cached": 2245320931,
+   "uncached": 5344009,
+   "cacheWrites": 19993767,
+   "output": 8040298,
+   "sessions": 74
   },
   {
-   "day": "2026-11-08",
-   "processed": 252007484,
-   "cached": 249772356,
-   "uncached": 368570,
-   "cacheWrites": 1224720,
-   "output": 641838,
-   "sessions": 4
+   "day": "2026-12-07",
+   "processed": 2012654873,
+   "cached": 1984650271,
+   "uncached": 3944659,
+   "cacheWrites": 17553269,
+   "output": 6506674,
+   "sessions": 57
   },
   {
-   "day": "2026-11-09",
-   "processed": 1192931513,
-   "cached": 1178185856,
-   "uncached": 4420845,
-   "cacheWrites": 6793683,
-   "output": 3531129,
+   "day": "2026-12-08",
+   "processed": 789000860,
+   "cached": 774228934,
+   "uncached": 598088,
+   "cacheWrites": 11385628,
+   "output": 2788210,
    "sessions": 41
   },
   {
-   "day": "2026-11-10",
-   "processed": 566262850,
-   "cached": 556189593,
-   "uncached": 3041624,
-   "cacheWrites": 5045088,
-   "output": 1986545,
-   "sessions": 19
+   "day": "2026-12-09",
+   "processed": 357446506,
+   "cached": 347820848,
+   "uncached": 890992,
+   "cacheWrites": 7383747,
+   "output": 1350919,
+   "sessions": 26
   },
   {
-   "day": "2026-11-11",
-   "processed": 309298955,
-   "cached": 302410781,
-   "uncached": 1932707,
-   "cacheWrites": 3855999,
-   "output": 1099468,
-   "sessions": 14
+   "day": "2026-12-10",
+   "processed": 799899512,
+   "cached": 783891320,
+   "uncached": 6289658,
+   "cacheWrites": 6868174,
+   "output": 2850360,
+   "sessions": 51
   },
   {
-   "day": "2026-11-12",
-   "processed": 813130996,
-   "cached": 798834843,
-   "uncached": 9238,
-   "cacheWrites": 10599150,
-   "output": 3687765,
-   "sessions": 46
+   "day": "2026-12-11",
+   "processed": 970058761,
+   "cached": 952741306,
+   "uncached": 8092030,
+   "cacheWrites": 6758868,
+   "output": 2466557,
+   "sessions": 72
   },
   {
-   "day": "2026-11-13",
-   "processed": 409990686,
-   "cached": 400987212,
-   "uncached": 2201848,
-   "cacheWrites": 5078446,
-   "output": 1723180,
-   "sessions": 19
+   "day": "2026-12-12",
+   "processed": 1291506125,
+   "cached": 1276932476,
+   "uncached": 5039035,
+   "cacheWrites": 7374094,
+   "output": 2160520,
+   "sessions": 45
   },
   {
-   "day": "2026-11-14",
-   "processed": 223564543,
-   "cached": 218061099,
-   "uncached": 2608,
-   "cacheWrites": 4450376,
-   "output": 1050460,
-   "sessions": 13
+   "day": "2026-12-13",
+   "processed": 473832498,
+   "cached": 463053842,
+   "uncached": 1608088,
+   "cacheWrites": 7711282,
+   "output": 1459286,
+   "sessions": 41
   },
   {
-   "day": "2026-11-15",
-   "processed": 753237242,
-   "cached": 741292620,
-   "uncached": 7098,
-   "cacheWrites": 9228357,
-   "output": 2709167,
-   "sessions": 21
+   "day": "2026-12-14",
+   "processed": 137574320,
+   "cached": 132392734,
+   "uncached": 203427,
+   "cacheWrites": 4436957,
+   "output": 541202,
+   "sessions": 23
   },
   {
-   "day": "2026-11-16",
-   "processed": 1159187286,
-   "cached": 1142632442,
-   "uncached": 707454,
-   "cacheWrites": 12072977,
-   "output": 3774413,
-   "sessions": 31
+   "day": "2026-12-15",
+   "processed": 709902843,
+   "cached": 698015052,
+   "uncached": 3572592,
+   "cacheWrites": 6153807,
+   "output": 2161392,
+   "sessions": 47
   },
   {
-   "day": "2026-11-17",
-   "processed": 512376913,
-   "cached": 501746681,
-   "uncached": 4684,
-   "cacheWrites": 8911458,
-   "output": 1714090,
-   "sessions": 15
+   "day": "2026-12-16",
+   "processed": 788847821,
+   "cached": 771071230,
+   "uncached": 741930,
+   "cacheWrites": 13953261,
+   "output": 3081400,
+   "sessions": 56
   },
   {
-   "day": "2026-11-18",
-   "processed": 86761182,
-   "cached": 84771319,
-   "uncached": 838,
-   "cacheWrites": 1601922,
-   "output": 387103,
-   "sessions": 6
+   "day": "2026-12-17",
+   "processed": 411022641,
+   "cached": 399613850,
+   "uncached": 4942,
+   "cacheWrites": 9721164,
+   "output": 1682685,
+   "sessions": 42
   },
   {
-   "day": "2026-11-19",
-   "processed": 399387168,
-   "cached": 392466344,
-   "uncached": 1010980,
-   "cacheWrites": 4415063,
-   "output": 1494781,
-   "sessions": 17
+   "day": "2026-12-18",
+   "processed": 503710209,
+   "cached": 492857416,
+   "uncached": 714297,
+   "cacheWrites": 8236658,
+   "output": 1901838,
+   "sessions": 61
   },
   {
-   "day": "2026-11-20",
-   "processed": 168493028,
-   "cached": 164541686,
-   "uncached": 2064,
-   "cacheWrites": 3340269,
-   "output": 609009,
-   "sessions": 14
+   "day": "2026-12-19",
+   "processed": 1316114657,
+   "cached": 1286604247,
+   "uncached": 11245292,
+   "cacheWrites": 12998808,
+   "output": 5266310,
+   "sessions": 131
+  },
+  {
+   "day": "2026-12-20",
+   "processed": 1062859835,
+   "cached": 1046785877,
+   "uncached": 6408778,
+   "cacheWrites": 6873092,
+   "output": 2792088,
+   "sessions": 88
+  },
+  {
+   "day": "2026-12-21",
+   "processed": 1108602504,
+   "cached": 1093847291,
+   "uncached": 5009775,
+   "cacheWrites": 7055078,
+   "output": 2690360,
+   "sessions": 52
+  },
+  {
+   "day": "2026-12-22",
+   "processed": 1636877403,
+   "cached": 1569888679,
+   "uncached": 1983896,
+   "cacheWrites": 54219232,
+   "output": 10785596,
+   "sessions": 83
+  },
+  {
+   "day": "2026-12-23",
+   "processed": 2979438986,
+   "cached": 2877350855,
+   "uncached": 9059594,
+   "cacheWrites": 76318194,
+   "output": 16710343,
+   "sessions": 114
+  },
+  {
+   "day": "2026-12-24",
+   "processed": 2167611500,
+   "cached": 2104386814,
+   "uncached": 4752667,
+   "cacheWrites": 47720481,
+   "output": 10751538,
+   "sessions": 100
+  },
+  {
+   "day": "2026-12-25",
+   "processed": 3035481691,
+   "cached": 2959701989,
+   "uncached": 18093176,
+   "cacheWrites": 46202931,
+   "output": 11483595,
+   "sessions": 150
+  },
+  {
+   "day": "2026-12-26",
+   "processed": 4029968180,
+   "cached": 3912287890,
+   "uncached": 26361544,
+   "cacheWrites": 74183254,
+   "output": 17135492,
+   "sessions": 217
+  },
+  {
+   "day": "2026-12-27",
+   "processed": 6310144515,
+   "cached": 6160213402,
+   "uncached": 61393498,
+   "cacheWrites": 67222566,
+   "output": 21315049,
+   "sessions": 232
+  },
+  {
+   "day": "2026-12-28",
+   "processed": 2736870780,
+   "cached": 2677404116,
+   "uncached": 21458410,
+   "cacheWrites": 28815766,
+   "output": 9192488,
+   "sessions": 92
+  },
+  {
+   "day": "2026-12-29",
+   "processed": 3799927166,
+   "cached": 3733091762,
+   "uncached": 32939619,
+   "cacheWrites": 23698331,
+   "output": 10197454,
+   "sessions": 76
+  },
+  {
+   "day": "2026-12-30",
+   "processed": 3013818791,
+   "cached": 2950048549,
+   "uncached": 30196564,
+   "cacheWrites": 24277686,
+   "output": 9295992,
+   "sessions": 160
+  },
+  {
+   "day": "2026-12-31",
+   "processed": 1294259857,
+   "cached": 1260916035,
+   "uncached": 6184297,
+   "cacheWrites": 21447402,
+   "output": 5712123,
+   "sessions": 71
   }
  ]
 }
